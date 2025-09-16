@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Security Portfolio</title>
+  <style>
+    /* ---------- Base Styles ---------- */
+    :root {
+      --bg: #0f1724;
+      --card: #071226;
+      --text: #e6eef8;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-2: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #071226);
+      color: var(--text); padding: 20px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ---------- Layout ---------- */
+    .container { max-width: 1100px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .logo { background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      width: 50px; height: 50px; border-radius: 10px; display:grid;place-items:center;
+      font-weight: bold; color:#fff; }
+    .controls { display:flex; gap:10px; }
+
+    main { display: grid; grid-template-columns: 1fr 300px; gap:20px; margin-top:20px; }
+    @media(max-width:800px){ main{grid-template-columns:1fr;} }
+
+    .card {
+      background: rgba(255,255,255,0.03); padding:15px; border-radius:12px;
+      margin-bottom:15px;
+    }
+    h2,h3 { margin-top:0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .tag { display:inline-block; background:rgba(255,255,255,0.05); padding:4px 8px;
+      border-radius:6px; font-size:12px; margin:2px; }
+
+    /* ---------- Projects ---------- */
+    .projects-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media(max-width:600px){ .projects-grid{grid-template-columns:1fr;} }
+    .project { background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; cursor:pointer; }
+    .project:hover { background:rgba(255,255,255,0.1); }
+
+    /* ---------- Gallery ---------- */
+    .gallery { display:flex; flex-wrap:wrap; gap:8px; }
+    .shot { flex:1 1 calc(50% - 8px); background:rgba(255,255,255,0.05); border-radius:8px; min-height:80px; display:grid; place-items:center; font-size:12px; color:var(--muted); }
+    @media(max-width:600px){ .shot{flex:1 1 100%;} }
+
+    /* ---------- Buttons ---------- */
+    .btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:bold; }
+    .primary { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; }
+    .ghost { background:transparent; border:1px solid rgba(255,255,255,0.2); color:var(--text); }
+
+    /* ---------- Modal ---------- */
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,0.7); display:none;
+      align-items:center; justify-content:center; }
+    .modal-content { background:#fff; color:#000; padding:20px; border-radius:12px; max-width:600px; width:90%; }
+    .close-btn { float:right; cursor:pointer; font-weight:bold; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">CS</div>
+    <div class="controls">
+      <a href="resume.pdf" class="btn primary" download>⬇ Resume</a>
+      <button id="themeToggle" class="btn ghost">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Column -->
+    <section>
+      <div class="card">
+        <h2>Swetha K</h2>
+        <p class="muted">Aspiring Cyber Security Professional</p>
+        <div>
+          <span class="tag">Ethical Hacking</span>
+          <span class="tag">Network Security</span>
+          <span class="tag">Cryptography</span>
+          <span class="tag">Malware Analysis</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Problem Statement</h3>
+        <p class="muted">Modern systems face phishing, ransomware, identity theft, and data breaches. A portfolio is needed to showcase real security skills and solutions.</p>
+      </div>
+
+      <div class="card">
+        <h3>Projects</h3>
+        <input id="filterInput" placeholder="Filter projects..." style="width:100%;padding:6px;margin-bottom:10px;">
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Results & Screenshots</h3>
+        <div class="gallery">
+          <div class="shot">Scan report</div>
+          <div class="shot">Pentest result</div>
+          <div class="shot">Secure fix</div>
+          <div class="shot">Logs</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Conclusion</h3>
+        <p class="muted">This portfolio demonstrates hands-on skills in Cyber Security and is ready for real-world challenges.</p>
+      </div>
+    </section>
+
+    <!-- Right Column -->
+    <aside>
+      <div class="card">
+        <h3>About</h3>
+        <p class="muted">Diploma/B.Sc IT. Certifications planned: CEH, Security+.</p>
+        <h3>Tools</h3>
+        <p class="muted">Kali Linux, Wireshark, Nmap, Metasploit, Burp Suite, Python</p>
+      </div>
+      <div class="card">
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+        <p>GitHub: <a href="https://github.com/your-username" target="_blank">github.com/your-username</a></p>
+        <p>LinkedIn: <a href="https://linkedin.com/in/your-profile" target="_blank">linkedin.com/in/your-profile</a></p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">✕</span>
+    <h3 id="modalTitle">Project Title</h3>
+    <p id="modalDesc">Description</p>
+    <a id="modalGit" href="#" target="_blank">View on GitHub</a>
+  </div>
+</div>
+
+<script>
+  // Projects data
+  const projects = [
+    {title:"Password Hashing",desc:"Bcrypt demo with secure storage.",tags:["web","crypto"],github:"https://github.com/your-username/password-hashing"},
+    {title:"Vulnerability Scan",desc:"Nmap & OpenVAS lab reports.",tags:["network","scanning"],github:"https://github.com/your-username/vuln-scan"},
+    {title:"Web Pentest",desc:"XSS & SQLi fixes in demo app.",tags:["web","pentest"],github:"https://github.com/your-username/web-pentest"},
+    {title:"Traffic Analysis",desc:"Wireshark analysis of malicious traffic.",tags:["network","analysis"],github:"https://github.com/your-username/wireshark-labs"}
+  ];
+
+  const grid = document.getElementById("projectsGrid");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalGit = document.getElementById("modalGit");
+
+  function render(filter=""){
+    grid.innerHTML="";
+    projects.filter(p => p.title.toLowerCase().includes(filter.toLowerCase()) || p.tags.join(" ").includes(filter.toLowerCase()))
+      .forEach(p=>{
+        const div=document.createElement("div");
+        div.className="project";
+        div.innerHTML=`<h4>${p.title}</h4><p class="muted">${p.desc}</p>`;
+        div.onclick=()=>openModal(p);
+        grid.appendChild(div);
+      });
+  }
+  render();
+
+  document.getElementById("filterInput").addEventListener("input",e=>render(e.target.value));
+
+  function openModal(p){
+    modalTitle.textContent=p.title;
+    modalDesc.textContent=p.desc;
+    modalGit.href=p.github;
+    modal.style.display="flex";
+  }
+  document.getElementById("closeModal").onclick=()=>modal.style.display="none";
+  modal.onclick=e=>{if(e.target===modal) modal.style.display="none";};
+
+  // Theme toggle
+  const toggle=document.getElementById("themeToggle");
+  let dark=true;
+  toggle.onclick=()=>{
+    dark=!dark;
+    if(dark){
+      document.body.style.background="linear-gradient(180deg,#0f1724,#071226)";
+      document.body.style.color="#e6eef8";
+      toggle.textContent="🌙 Dark";
+    } else {
+      document.body.style.background="#f7fafc";
+      document.body.style.color="#000";
+      toggle.textContent="☀️ Light";
+    }
+  }
+</script>
+</body>
+</html>
